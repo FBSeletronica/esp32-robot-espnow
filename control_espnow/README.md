@@ -45,9 +45,9 @@ and link status on the OLED display.
 
 ## Dependencies
 
-- **Arduino-ESP32 core 3.x** (`esp32:esp32`)
+- **Arduino-ESP32 core 3.x or later** (`esp32:esp32`)
 - Libraries, all from the Arduino Library Manager:
-  [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.2.1 or later),
+  [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.3.0 or later),
   Adafruit GFX Library, Adafruit SSD1306, Adafruit BusIO
 
 ```bash
@@ -107,7 +107,8 @@ arduino-cli compile -u -p /dev/ttyACM0 -b esp32:esp32:franzininho_wifi_esp32s2 .
 In the Arduino IDE: open `control_espnow.ino`, select **Tools → Board → Franzininho WiFi**,
 select the port and upload.
 
-Measured with core 3.3.8: 71% of flash, 21% of RAM.
+Measured with core 3.3.13 and ESPNowProtocol 1.5.0: 70% of flash, 23% of RAM.
+With core 4.0.0: 76% of flash, 24% of RAM.
 
 ## Testing
 
@@ -131,6 +132,9 @@ Measured with core 3.3.8: 71% of flash, 21% of RAM.
 - Check that the robot firmware is running (serial: `Robot ready`).
 - Wait a few seconds after power-up for peer discovery.
 - Check the node IDs: controller 1, robot 2.
+- Check that no other device in range uses the same node IDs. With a second robot
+  and controller pair nearby, change `CONTROLLER_ID` and `ROBOT_ID` in both
+  sketches of the pair.
 - Move the devices closer and watch the RSSI value.
 
 ## License

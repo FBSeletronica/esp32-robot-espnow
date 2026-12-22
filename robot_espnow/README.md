@@ -50,9 +50,9 @@ Note that SDA/SCL are swapped compared with the usual ESP32 default (SDA 21, SCL
 
 ## Dependencies
 
-- **Arduino-ESP32 core 3.x** (`esp32:esp32`) — required for `ledcAttach()`
+- **Arduino-ESP32 core 3.x or later** (`esp32:esp32`) — required for `ledcAttach()`
 - Libraries, all from the Arduino Library Manager:
-  [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.2.1 or later),
+  [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.3.0 or later),
   Adafruit GFX Library, Adafruit BusIO, Adafruit SH110X, FluxGarage RoboEyes
 
 ```bash
@@ -133,7 +133,8 @@ the chosen board.
 arduino-cli compile -u -p /dev/ttyUSB0 -b esp32:esp32:esp32 .
 ```
 
-Measured with core 3.3.8: 72% of flash, 14% of RAM.
+Measured with core 3.3.13 and ESPNowProtocol 1.5.0: 73% of flash, 15% of RAM.
+With core 4.0.0: 77% of flash, 16% of RAM.
 
 ## Testing
 
@@ -149,6 +150,9 @@ Measured with core 3.3.8: 72% of flash, 14% of RAM.
 ### Robot does not respond to commands
 
 - Check the node IDs: robot 2, controller 1.
+- Check that no other device in range uses the same node IDs. With a second robot
+  and controller pair nearby, change `CONTROLLER_ID` and `ROBOT_ID` in both
+  sketches of the pair.
 - Wait a few seconds after power-up for peer discovery.
 - Check the serial log at 115200 baud.
 

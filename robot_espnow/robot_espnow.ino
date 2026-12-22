@@ -25,7 +25,7 @@
  *
  * Requirements:
  * - ESP32 with ESP-NOW (dual-core or single-core; see FACE_TASK_CORE)
- * - Arduino-ESP32 core 3.x (ledcAttach API)
+ * - Arduino-ESP32 core 3.x or later (ledcAttach API)
  * - Multiple face expressions (idle, forward, backward, left, right, timeout)
  * - Face recovery animation on connection restoration
  */
