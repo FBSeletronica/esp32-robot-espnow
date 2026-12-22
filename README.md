@@ -43,15 +43,16 @@ The system is designed for low-latency communication without relying on a tradit
 ## Software Dependencies
 
 - Arduino IDE 2.x (or arduino-cli)
-- **Arduino-ESP32 core 3.x** (`esp32:esp32`). Core 2.x does not work: the code
-  uses `ledcAttach()` and the ESPNowProtocol library uses the 3.x ESP-NOW callback API.
+- **Arduino-ESP32 core 3.x or later** (`esp32:esp32`). Both sketches compile with
+  cores 3.3.13 and 4.0.0. Core 2.x does not work: the robot uses `ledcAttach()`,
+  and the controller would always show RSSI 0.
 
 Libraries — install all of them with the Arduino Library Manager
 (**Sketch → Include Library → Manage Libraries…**, search by name):
 
 | Library | Used by |
 | --- | --- |
-| [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.2.1 or later) | both |
+| [ESPNowProtocol](https://github.com/FBSeletronica/ESPNowProtocol) (1.3.0 or later) | both |
 | Adafruit GFX Library | both |
 | Adafruit BusIO | both |
 | Adafruit SSD1306 | controller |
@@ -82,7 +83,7 @@ esp32-robot-espnow/
 
 ## Getting Started
 
-1. Install the ESP32 core 3.x and the libraries listed above.
+1. Install the ESP32 core (3.x or later) and the libraries listed above.
 2. Clone this repository:
 
 ```bash
@@ -159,6 +160,13 @@ Peers find each other through the ESPNowProtocol HELLO/HEARTBEAT broadcasts, so
 no MAC address needs to be configured. Control packets are sent without ACK/retry
 on purpose: the controller already resends its current state every 100 ms, and
 retrying an old packet would only deliver a stale command.
+
+Node IDs must be unique among the devices in range. If you use more than one
+robot and controller pair in the same place, give each device its own ID: change
+`CONTROLLER_ID` and `ROBOT_ID` in both sketches of the pair. When two devices use
+the same ID, ESPNowProtocol 1.3.0 or later ignores the messages of the second one
+while the first is online. `LINK` and `RSSI` on the controller react to the
+telemetry of any robot in range, not only its own.
 
 ## Code structure
 
